@@ -1,0 +1,20 @@
+name: test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      # rust-cache has no glob for workspaces, so list day_* dirs dynamically
+      - id: days
+        run: |
+          echo 'list<<EOF' >> "$GITHUB_OUTPUT"
+          ls -d day_* >> "$GITHUB_OUTPUT"
+          echo 'EOF' >> "$GITHUB_OUTPUT"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ steps.days.outputs.list }}
+      - run: for d in day_*/; do (cd "$d" && cargo test --locked) || exit 1; done
