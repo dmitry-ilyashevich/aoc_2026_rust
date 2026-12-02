@@ -8,5 +8,5 @@ day=$((10#${n:-0} + 1))
 next=$(printf 'day_%02d' "$day")
 cargo generate --path template --name "$next" --force --vcs none
 
-curl -fsS -A 'aoc_2026-rust new_day.sh' --cookie "session=$AOC_SESSION" \
+curl -fsS -A 'github.com/dmitry-ilyashevich/aoc_2026_rust by dzmitry@ilyashevich.net' --cookie "session=$AOC_SESSION" \
   -o "$next/input.txt" "https://adventofcode.com/2026/day/$day/input"
