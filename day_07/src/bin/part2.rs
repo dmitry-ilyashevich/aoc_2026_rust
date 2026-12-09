@@ -1,0 +1,11 @@
+use anyhow::{Context, Result};
+use day_07::part2::process;
+
+fn main() -> Result<()> {
+    let file = std::fs::read_to_string("input.txt").context("read input.txt")?;
+    let result = process(&file).context("process part 2")?;
+
+    println!("{result}");
+
+    Ok(())
+}
